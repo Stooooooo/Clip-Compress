@@ -18,8 +18,9 @@ from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 
-VERSION = '1.38'
-REPOSITORY = 'albinofro/Clip-Compress'
+VERSION = '1.39'
+REPOSITORY = 'Stooooooo/Clip-Compress'
+LEGACY_REPOSITORY = 'albinofro/Clip-Compress'
 STAGE_PREFIX = '.clip-compress-update-'
 STAGED_EXE = 'update.exe'
 REPLACEMENT_EXE = 'replacement.exe'
@@ -45,6 +46,8 @@ def repository_slug(value):
     if value.startswith('https://github.com/'):
         value = value.removeprefix('https://github.com/')
     value = value.removesuffix('.git')
+    if value.lower() == LEGACY_REPOSITORY.lower():
+        return REPOSITORY
     if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+', value) and value.split('/')[1] not in ('.', '..'):
         return value
     return ''

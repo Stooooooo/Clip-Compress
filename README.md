@@ -2,13 +2,13 @@
 
 A very lightweight, no-nonsense video compressor.
 
-[Download Clip Compress for Windows](https://github.com/albinofro/Clip-Compress/releases/latest/download/Clip-Compress.exe)
+[Download Clip Compress for Windows](https://github.com/Stooooooo/Clip-Compress/releases/latest/download/Clip-Compress.exe)
 
 ![Clip Compress comparing the original and compressed frames of Overwatch_sick_combo](screenshot.png)
 
 Drop in a recording, choose a target size in **ez** or tune the codec, quality, resolution, and frame rate in **pro**, then export. Zoom into the comparison to see how much detail each setting keeps. Exports save beside the source by default.
 
-Run the portable EXE directly. FFmpeg is bundled. Use **Settings → Check for updates** to download a newer release and restart into it.
+Run the portable EXE directly. FFmpeg is bundled. Use **Settings → Check for updates** to download a newer release and restart into it. If you have version 1.38 or earlier and the update check fails after the GitHub username change, download the latest EXE from the link above once.
 
 ## Building from source
 
