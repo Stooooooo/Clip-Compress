@@ -1,0 +1,2 @@
+pyinstaller>=6.11.1,<7
+tkinterdnd2>=0.4.3,<0.5
