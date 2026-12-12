@@ -18,7 +18,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 
-VERSION = '1.37'
+VERSION = '1.38'
 REPOSITORY = 'albinofro/Clip-Compress'
 STAGE_PREFIX = '.clip-compress-update-'
 STAGED_EXE = 'update.exe'

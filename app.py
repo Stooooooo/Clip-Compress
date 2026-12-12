@@ -39,7 +39,7 @@ BLUE_SELECT = (SOFT_BLUE, '#547eb5', '#d2e3ff')
 MINT_SELECT = ('#243f3d', '#567e76', '#b8e4da')
 VIOLET_SELECT = ('#393147', '#776391', '#e0cef6')
 FONT = 'Segoe UI'
-CUSTOM_RATE_TEXT = 'Custom frame rate.'
+CUSTOM_RATE_TEXT = 'Custom frame rate'
 DONATE_URL = ''
 
 DROP_PROMPTS = """\
@@ -1192,6 +1192,7 @@ class App:
             ('tooltips', 'Show tooltips'),
             ('custom_fps', CUSTOM_RATE_TEXT),
             ('lower_resolutions', 'Enable lower resolutions'),
+            ('export_beside_source', 'Export beside source'),
             ('open_after_export', 'Open output folder after export'),
         )
         self.setting_switches = {}
@@ -1314,6 +1315,8 @@ class App:
 
     def apply_settings(self, choices):
         changed_outputs = any(choices[key] != self.preferences[key] for key in ('custom_fps', 'lower_resolutions'))
+        if self.file and choices['export_beside_source'] != self.preferences['export_beside_source']:
+            self.folder = self.file.path.parent if choices['export_beside_source'] else None
         had_remember = self.preferences['remember']
         rate = self.rates.get(self.rate_key)
         self.preferences.update(choices)
@@ -1458,7 +1461,8 @@ class App:
         self.start('Reading video…', read, self.loaded, 'load')
 
     def loaded(self, file):
-        self.file, self.folder = file, file.path.parent
+        self.file = file
+        self.folder = file.path.parent if self.preferences['export_beside_source'] else None
         self.drop_message.pack_forget()
         self.comparison.pack(fill='both', expand=True)
         self.configure_output_options(self.last_rate if self.preferences['remember'] else None)
@@ -1764,14 +1768,16 @@ class App:
                 self.set_status(str(error))
 
     def choose_folder(self):
-        folder = filedialog.askdirectory(parent=self.root, initialdir=self.folder, title='Choose output folder', mustexist=True)
+        initial = self.folder or (self.file.path.parent if self.file else None)
+        folder = filedialog.askdirectory(parent=self.root, initialdir=initial, title='Choose output folder', mustexist=True)
         if folder:
             self.folder = Path(folder)
             self.update_folder()
 
     def update_folder(self):
         if self.folder is None:
-            self.folder_text.configure(text='Save beside source')
+            self.folder_text.configure(text='Save beside source' if self.preferences['export_beside_source']
+                                       else 'Choose an output folder')
             return
         width = self.folder_text.winfo_width()
         path = str(self.folder)
@@ -2100,7 +2106,13 @@ class App:
         self.refresh_estimate()
 
     def export(self):
-        if not self.file or self.prepare_action(self.export):
+        if not self.file or not self.can_edit():
+            return
+        if self.folder is None:
+            self.choose_folder()
+            if self.folder is None:
+                return
+        if self.prepare_action(self.export):
             return
         media, settings, folder = self.file, self.get_settings(), self.folder
         rate = self.rates[self.rate_key]

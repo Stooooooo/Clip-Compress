@@ -10,6 +10,7 @@ DEFAULTS = {
     'tooltips': True,
     'custom_fps': False,
     'lower_resolutions': False,
+    'export_beside_source': True,
     'open_after_export': False,
     'remember': True,
 }
